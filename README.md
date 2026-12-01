@@ -16,9 +16,9 @@ Open http://localhost:8000. No dependencies or build step are required.
 
 ## GitHub Pages
 
-The repository is intended to be named `dq-flow`. Enable **Settings → Pages → Build and deployment → Source → GitHub Actions**. The included workflow publishes `dist/` whenever `main` is updated, or when run manually. The project URL is normally `https://<account>.github.io/dq-flow/`.
+The repository is intended to be named `dq-flow.github.io` under the `dq-flow` organization. Enable **Settings → Pages → Build and deployment → Source → GitHub Actions**. The included workflow publishes `dist/` whenever `main` is updated, or when run manually. The target website URL is `https://dq-flow.github.io/`.
 
-The workflow follows the [official GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). It sets the social preview image URL using the actual Pages deployment configuration. All content paths support hosting under `/dq-flow/`.
+The workflow follows the [official GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). It sets the social preview image URL using the actual Pages deployment configuration. All content paths support both the organization site root and project subpaths.
 
 ## Update content
 
