@@ -1,0 +1,50 @@
+name: Deploy DQ-Flow to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v6
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Set social preview URL
+        env:
+          PAGE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          page = Path('dist/index.html')
+          html = page.read_text()
+          html = html.replace(
+              'property="og:image" content="assets/videos/cover-poster.jpg"',
+              'property="og:image" content="' + os.environ['PAGE_URL'].rstrip('/') + '/assets/videos/cover-poster.jpg"'
+          )
+          page.write_text(html)
+          PY
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
