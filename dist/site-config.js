@@ -1,6 +1,6 @@
 // Local video paths are relative to index.html. HTTPS video URLs also work.
 window.DQ_FLOW_CONFIG = {
-  paperUrl: "",
+  paperUrl: "https://arxiv.org/pdf/2612.01427",
   codeUrl: "",
   videos: {
     cover: "assets/videos/cover.mp4",

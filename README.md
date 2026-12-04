@@ -31,7 +31,7 @@ The workflow follows the [official GitHub Pages documentation](https://docs.gith
 - `dist/assets/videos/teleoperation.mp4`: data collection.
 - `dist/assets/videos/tasks.mp4`: real-robot task demonstrations.
 
-Replace media using the same filenames, or update both the configuration and HTML paths. Poster images are stored beside the videos. Paper and code links remain marked as coming soon until supplied.
+Replace media using the same filenames, or update both the configuration and HTML paths. Poster images are stored beside the videos. The paper is available at https://arxiv.org/abs/2612.01427, and the Paper button opens its PDF. The research code link remains marked as coming soon until supplied.
 
 This repository contains the project website and media, not the policy implementation. The research code link should only be enabled when that code is available.
 
